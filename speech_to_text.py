@@ -9,7 +9,7 @@ def transcribe_audio(audio_bytes):
     global model
 
     if model is None:
-        model = whisper.load_model("tiny")
+        model = whisper.load_model("small")
 
     temp_path = None
 
@@ -23,7 +23,11 @@ def transcribe_audio(audio_bytes):
         result = model.transcribe(
             temp_path,
             language=None,
-            fp16=False
+            task="transcribe",
+            fp16=False,
+            temperature=0,
+            beam_size=5,
+            condition_on_previous_text=False
         )
 
         return result["text"]
