@@ -21,7 +21,7 @@ if "chat_history" not in st.session_state:
 
 # PAGE TITLE
 st.title("🎙️ My Voice Assistant")
-st.write("Welcome! Ask me questions in English or Urdu.")
+st.write("Welcome! Ask me in Urdu or English.")
 
 
 # TEXT INPUT
@@ -33,7 +33,10 @@ if st.button("Get Answer"):
     if question.strip():
 
         with st.spinner("Thinking..."):
-            response = get_ai_response(question)
+            response = get_ai_response(
+                question,
+                st.session_state.chat_history
+            )
 
         st.session_state.chat_history.append({
             "question": question,
